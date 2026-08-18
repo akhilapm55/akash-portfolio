@@ -12,7 +12,9 @@ import { Agency } from './components/Agency'
 import { CaseStudies } from './components/CaseStudies'
 import { Clients } from './components/Clients'
 import { Stats } from './components/Stats'
-import { Testimonials } from './components/Testimonials'
+// Testimonials is switched off until approved client quotes are supplied.
+// Restore by un-commenting this import and <Testimonials /> below.
+// import { Testimonials } from './components/Testimonials'
 import { Insights } from './components/Insights'
 import { PersonalBrand } from './components/PersonalBrand'
 import { Contact } from './components/Contact'

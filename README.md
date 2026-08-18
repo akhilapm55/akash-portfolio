@@ -11,6 +11,8 @@ npm run dev       # http://localhost:5173
 npm run build     # typecheck + production build to dist/
 npm run preview
 npm run lint
+
+node scripts/prepare-assets.mjs   # re-process raw client assets (see below)
 ```
 
 ---
@@ -33,12 +35,11 @@ Replace the value and delete the wrapper — the placeholder disappears on its o
 |---|---|
 | `caseStudies` → `deshabhimani` | Whole write-up. Renders as "Case study in preparation" — supplied content was incomplete, so nothing was written for it. |
 | `caseStudies` → `results` | Outcome metrics for the Shanavas Padhoor and CG Investment Holding studies. |
-| `testimonials` | Approved client quotes, names, roles, companies. |
+| `testimonials` | Approved client quotes. **The section is currently switched off** in `App.tsx` — restore the import and `<Testimonials />` once quotes exist. |
 | `insights` | Article titles, dates and links. |
 | `contact.socials` → LinkedIn | Profile URL. |
 | `contact.phone` | Direct line, if one should be public. |
-| `src/assets/logos/` | Real client logo files. |
-| `src/assets/media/` | Photography (see below). |
+| `src/assets/logos/` | Client logo files, plus a clean Parakku mark (see Assets). |
 
 ### Two things to confirm before launch
 
@@ -56,50 +57,57 @@ appear.
 
 ---
 
-## Dropping in real assets
+## Assets
 
-Both asset folders wire themselves up by filename. No code changes, no imports.
+Raw client files live in **`assets-source/`** and are never modified. One script
+turns them into what the site actually imports:
 
-### Photography → `src/assets/media/`
+```bash
+node scripts/prepare-assets.mjs
+```
 
-Save a `.jpg`, `.jpeg`, `.png`, `.webp` or `.avif` with the stem below and it
-replaces the placeholder slot automatically.
+It applies EXIF rotation, resizes, keys white artboards out of logos that need
+it, trims empty margins and writes WebP into `src/assets/`. The savings are
+large — the lifestyle portrait goes from 7.5 MB to 86 kB.
 
-| Filename stem | Where it appears | Suggested ratio |
+### Already wired in
+
+| Source file | Becomes | Used by |
 |---|---|---|
-| `founder-portrait` | Hero | 4:5 portrait |
-| `founder-lifestyle` | About — split screen | 3:4 portrait |
-| `parakku` | Businesses — agency card | landscape, fills panel |
-| `pinackiyo` | Owned venture card | 4:3 |
-| `sparrow-frames` | Owned venture card | 4:3 |
-| `freshly-drop` | Owned venture card | 4:3 |
-| `case-election` | Case study — Shanavas Padhoor | 16:10 |
-| `case-cg` | Case study — CG Investment Holding | 16:10 |
-| `case-deshabhimani` | Case study — Deshabhimani | 16:10 |
-| `brand-editorial` | Full-bleed statement section (optional) | wide, dark |
+| `akash2.png` | `media/founder-portrait.webp` | Hero |
+| `akash1.jpeg` | `media/founder-lifestyle.webp` | About (auto-rotated) |
+| `parakku.heic`¹ | `media/parakku.webp` | Businesses — agency card |
+| `pinackiyo.jpeg` | `logos/pinackiyo.webp` | Venture card |
+| `sparrow-studio.png` | `logos/sparrow-frames.webp` | Venture card |
+| `freshly-drop.png` | `logos/freshly-drop.webp` | Venture card² |
 
-Until a file exists, that spot renders a designed dark "image slot" printing the
-exact path it wants. **No stock photography ships with this site** — the slots
-are deliberate, so an unfinished page never pretends to be finished.
+¹ Despite the extension this file is a JPEG — sharp reads it fine.
+² Its strapline is cropped off, being unreadable at brand-mark size.
 
-### Client logos → `src/assets/logos/`
+### Still open
 
-Save `.svg` (preferred), `.png` or `.webp` named for the `logo` field in
-`site.ts`: `jvs-delight`, `bekal-palace`, `abcd-builders`, `charakan`,
-`vouge-opulance`, `wonderspace-thakshasila`, `cg-investment`.
+- **A Parakku logo file.** The flag creative is used as the agency card's
+  image, but there is no clean Parakku mark on transparent background. Drop one
+  at `src/assets/logos/parakku.svg` when it exists.
+- **Client logos** for the Selected Clients wall: `jvs-delight`,
+  `bekal-palace`, `abcd-builders`, `charakan`, `vouge-opulance`,
+  `wonderspace-thakshasila`, `cg-investment` — as `.svg`, `.png` or `.webp` in
+  `src/assets/logos/`. Until then each cell sets the client's **real name** as a
+  typographic wordmark. No logo is ever drawn or approximated.
+- **Optional** full-bleed art for the closing statement section:
+  `src/assets/media/brand-editorial.webp`. Without it that section falls back to
+  a graded charcoal field — no stock photography ships either way.
 
-Until then each cell sets the client's **real name** as a typographic wordmark.
-No logo is ever drawn, traced or approximated.
-
----
+Any photography slot with no file renders a designed dark placeholder naming the
+exact path it wants, so an unfinished page never pretends to be finished.
 
 ## Design system
 
-One accent colour, defined once. To rebrand, change `--color-accent` in
-`src/index.css`:
+One accent colour, defined once — taken from the Parakku wordmark on the flag
+creative. To retune it, change `--color-accent` in `src/index.css`:
 
 ```css
---color-accent: #c8642d;  /* burnt sienna */
+--color-accent: #12807e;  /* deep Parakku teal */
 ```
 
 | Token | Value | Role |
@@ -107,17 +115,38 @@ One accent colour, defined once. To rebrand, change `--color-accent` in
 | `paper` / `paper-2` | `#f6f3ee` / `#efeae2` | warm off-white surfaces |
 | `ink` / `charcoal` | `#0b0b0c` / `#17171a` | deep black surfaces |
 | `warm` / `warm-dark` | `#8c857a` / `#9a9288` | secondary text |
-| `accent` | `#c8642d` | the single accent |
+| `accent` / `accent-soft` | `#12807e` / `#2fa9a4` | the single accent (soft = on dark) |
 
-Type: **Manrope** for interface and body, **Playfair Display** for editorial
-statements, used selectively. All sizes are fluid `clamp()` — utilities
-`t-display`, `t-h1`, `t-h2`, `t-h3`, `t-lead`, `t-body`, `t-label`.
+**Type is one round geometric family — Poppins — carrying the whole hierarchy
+through weight contrast instead of a second typeface.** Only 200 / 300 / 500 /
+700 are loaded, and `font-synthesis-weight` is off, so avoid `font-semibold`
+and friends: an unloaded weight falls back unpredictably.
+
+- `.type-thin` (200) — display copy at its lightest
+- `.type-bold` (700) — the emphasis word inside it
+- `.type-mid` (300) — the step between
+
+Display sizes are ExtraLight by default so a Bold word lands as a real change in
+voice. All sizes are fluid `clamp()` — `t-display`, `t-h1`, `t-h2`, `t-h3`,
+`t-lead`, `t-body`, `t-label`.
+
+Form language is round throughout: `rounded-[2rem]` cards and grids, pill
+buttons, and `.logo-tab` — the petal-shaped plate that carries a small brand
+mark in a venture card's top-left corner (one wide sweeping radius against three
+tight ones, so the dark card appears to curve around it).
 
 The page alternates paper and ink sections deliberately: dark hero → light
 narrative → dark philosophy → light work → dark traction → light editorial →
 dark close.
 
 ---
+
+## Selected Work has no photography
+
+The campaign work is film-, creator- and logo-led, so the case studies are set
+typographically rather than around stills: each is an editorial block carrying
+the client's name at scale over an oversized ghosted index number. Nothing there
+depends on an image asset, and none needs to be supplied.
 
 ## Animation
 
