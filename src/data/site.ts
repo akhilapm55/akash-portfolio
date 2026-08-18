@@ -324,7 +324,7 @@ export const clients = [
     logo: 'cg-investment',
   },
   {
-    name: 'Suhas Krishna',
+    name: 'Er. Suhas Krishnan',
     sector: 'Personal Branding',
     note: 'Chartered Electrical Engineer · personal brand',
     logo: 'suhas-krishna',
@@ -400,7 +400,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'suhas-krishna',
-    client: 'Suhas Krishna',
+    client: 'Er. Suhas Krishnan',
     industry: 'Engineering · Personal Brand',
     title: 'Chartered Electrical Engineer, Personal Brand',
     summary:
@@ -415,6 +415,19 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     media: 'case-suhas',
+  },
+  {
+    id: 'deshabhimani',
+    client: 'Deshabhimani',
+    industry: null, // Not supplied.
+    title: 'Election Coverage Support',
+    summary: null, // Client content incomplete — intentionally left unwritten.
+    scope: [],
+    results: [],
+    detail: [],
+    media: 'case-deshabhimani',
+    logo: 'deshabhimani',
+    incomplete: true,
   },
   {
     id: 'peoples-planning',
@@ -449,19 +462,6 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     media: 'case-wonderspace',
-  },
-  {
-    id: 'deshabhimani',
-    client: 'Deshabhimani',
-    industry: null, // Not supplied.
-    title: 'Election Coverage Support',
-    summary: null, // Client content incomplete — intentionally left unwritten.
-    scope: [],
-    results: [],
-    detail: [],
-    media: 'case-deshabhimani',
-    logo: 'deshabhimani',
-    incomplete: true,
   },
 ]
 
