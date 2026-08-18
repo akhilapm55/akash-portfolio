@@ -34,9 +34,9 @@ Replace the value and delete the wrapper — the placeholder disappears on its o
 | Where | What is needed |
 |---|---|
 | `caseStudies` → `deshabhimani` | Whole write-up. Renders as "Case study in preparation" — supplied content was incomplete, so nothing was written for it. |
-| `caseStudies` → `results` | Outcome metrics for the Shanavas Padhoor and CG Investment Holding studies. |
+| `caseStudies` → `results` | Outcome metrics for all five written studies (Shanavas Padhoor, M.C. Saleem & CG, Suhas Krishna, Peoples Planning, Wonderspace Therapy). |
 | `testimonials` | Approved client quotes. **The section is currently switched off** in `App.tsx` — restore the import and `<Testimonials />` once quotes exist. |
-| `insights` | Article titles, dates and links. |
+| `insights` | Article titles, dates and links. **The section is currently switched off** in `App.tsx`, along with its nav link in `navLinks`. |
 | `contact.socials` → LinkedIn | Profile URL. |
 | `contact.phone` | Direct line, if one should be public. |
 | `src/assets/logos/` | Client logo files, plus a clean Parakku mark (see Assets). |
@@ -48,6 +48,12 @@ Replace the value and delete the wrapper — the placeholder disappears on its o
    current structure — **10 core + 6 specialists** — as instructed. Confirm.
 2. **Email address.** `akash@parakku.in` was taken from Parakku's own
    client-facing quotation documents. Confirm it is the right public address.
+
+The Selected Clients wall holds ten names. Suhas Krishna (**Personal
+Branding**) and Peoples Planning (**Media & Culture**) carry sectors that are
+not among the seven the client originally listed, so neither the sector chip row
+nor the "7 sectors served" figure was changed. Say the word if those should
+count as an eighth and ninth.
 
 Also note: the founder biography (client-supplied wording, used verbatim)
 mentions owned ventures in *"D2C products, skill training, and farm-to-home
@@ -91,7 +97,8 @@ large — the lifestyle portrait goes from 7.5 MB to 86 kB.
   at `src/assets/logos/parakku.svg` when it exists.
 - **Client logos** for the Selected Clients wall: `jvs-delight`,
   `bekal-palace`, `abcd-builders`, `charakan`, `vouge-opulance`,
-  `wonderspace-thakshasila`, `cg-investment` — as `.svg`, `.png` or `.webp` in
+  `wonderspace`, `thakshasila`, `cg-investment`, `suhas-krishna`,
+  `peoples-planning` — as `.svg`, `.png` or `.webp` in
   `src/assets/logos/`. Until then each cell sets the client's **real name** as a
   typographic wordmark. No logo is ever drawn or approximated.
 - **Optional** full-bleed art for the closing statement section:

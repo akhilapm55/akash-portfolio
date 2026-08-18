@@ -64,7 +64,8 @@ export const navLinks = [
   { label: 'Businesses', href: '#businesses' },
   { label: 'Journey', href: '#journey' },
   { label: 'Work', href: '#work' },
-  { label: 'Insights', href: '#insights' },
+  // Restore alongside <Insights /> in App.tsx once articles are published.
+  // { label: 'Insights', href: '#insights' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -305,16 +306,34 @@ export const clients = [
     logo: 'vouge-opulance',
   },
   {
-    name: 'Wonderspace Therapy & Thakshasila',
-    sector: 'Services & Education',
-    note: 'Services & education',
-    logo: 'wonderspace-thakshasila',
+    name: 'Wonderspace Therapy',
+    sector: 'Healthcare & Wellness',
+    note: 'Therapy & child development centre · education-first content',
+    logo: 'wonderspace',
+  },
+  {
+    name: 'Thakshasila',
+    sector: 'Education',
+    note: 'Education',
+    logo: 'thakshasila',
   },
   {
     name: 'CG Investment Holding',
     sector: 'Corporate',
-    note: 'Corporate digital presence · India + international content production',
+    note: 'Chairman’s personal brand + corporate presence · India, UAE, Kuwait, Hong Kong',
     logo: 'cg-investment',
+  },
+  {
+    name: 'Suhas Krishna',
+    sector: 'Personal Branding',
+    note: 'Chartered Electrical Engineer · personal brand',
+    logo: 'suhas-krishna',
+  },
+  {
+    name: 'Peoples Planning',
+    sector: 'Media & Culture',
+    note: 'Podcast on Kasaragod’s society & culture · full production + distribution',
+    logo: 'peoples-planning',
   },
 ]
 
@@ -359,22 +378,74 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'cg-investment',
-    client: 'CG Investment Holding',
+    client: 'M.C. Saleem & CG Investment Holding',
     industry: 'Investment · Multi-Geography',
-    title: 'Corporate Digital Presence',
+    title: 'Personal Brand + Corporate Presence',
     summary:
-      'Complete content production and social media management for a multi-geography investment firm, covering the personal brand of its leadership and corporate communications.',
-    scope: ['Content Production', 'Social Media Management', 'Personal Brand', 'Corporate Comms'],
+      'Complete digital presence for Mr. M.C. Saleem, Chairman of CG Investment Holding, alongside the group’s corporate communications.',
+    scope: ['Content Production', 'Personal Brand', 'Corporate Comms', 'Creator Collaborations'],
     results: [],
     detail: [
       {
         label: 'Production',
         value:
-          'Professional shoots across India, with international production planned across UAE, Kuwait, and Hong Kong.',
+          'Professional content production across India, with international shoots planned across UAE, Kuwait, and Hong Kong.',
       },
-      { label: 'Partnerships', value: 'Influencer and creator collaborations.' },
+      { label: 'Partnerships', value: 'Creator and influencer collaborations.' },
     ],
     media: 'case-cg',
+  },
+  {
+    id: 'suhas-krishna',
+    client: 'Suhas Krishna',
+    industry: 'Engineering · Personal Brand',
+    title: 'Chartered Electrical Engineer, Personal Brand',
+    summary:
+      'Personal branding and digital presence for a practising Chartered Electrical Engineer — positioning professional expertise for a local and industry audience.',
+    scope: ['Personal Branding', 'Structured Content', 'Social Media Management'],
+    results: [],
+    detail: [
+      {
+        label: 'The approach',
+        value:
+          'Structured content and social media management built around professional expertise rather than volume.',
+      },
+    ],
+    media: 'case-suhas',
+  },
+  {
+    id: 'peoples-planning',
+    client: 'Peoples Planning',
+    industry: 'Media · Podcast',
+    title: 'Podcast on Kasaragod’s Society & Culture',
+    summary:
+      'Full production and digital management of a podcast exploring the social and cultural landscape of Kasaragod.',
+    scope: ['Podcast Production', 'Distribution', 'Audience Growth'],
+    results: [],
+    detail: [
+      {
+        label: 'Scope',
+        value: 'Episode content, distribution, and audience growth across platforms.',
+      },
+    ],
+    media: 'case-peoples-planning',
+  },
+  {
+    id: 'wonderspace',
+    client: 'Wonderspace Therapy',
+    industry: 'Healthcare & Wellness',
+    title: 'Healthcare & Wellness Branding',
+    summary:
+      'Digital presence and social media management for a therapy and child development centre — building parent trust through sensitive, education-first content.',
+    scope: ['Digital Presence', 'Social Media Management', 'Education-First Content'],
+    results: [],
+    detail: [
+      {
+        label: 'The category',
+        value: 'A space where credibility matters more than reach.',
+      },
+    ],
+    media: 'case-wonderspace',
   },
   {
     id: 'deshabhimani',

@@ -34,7 +34,7 @@ export function ClientLogo({
 
   return (
     <span
-      className={`type-thin text-center text-[clamp(0.95rem,1.5vw,1.35rem)] leading-tight transition-colors duration-500 ${
+      className={`type-thin text-center text-[clamp(0.9rem,1.2vw,1.1rem)] leading-tight transition-colors duration-500 ${
         tone === 'ink' ? 'text-ink/60 group-hover:text-ink' : 'text-paper/55 group-hover:text-paper'
       } ${className}`}
       title={`Wordmark placeholder — drop the real logo at ${logoHint(logo)}`}

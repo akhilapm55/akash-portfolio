@@ -56,7 +56,7 @@ export function Clients() {
         <RevealGroup
           as="ul"
           gap={0.06}
-          className="grid gap-px overflow-hidden rounded-[2rem] border border-ink/12 bg-ink/12 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-px overflow-hidden rounded-[2rem] border border-ink/12 bg-ink/12 sm:grid-cols-2 lg:grid-cols-5"
         >
           {clients.map((c) => (
             <RevealItem
@@ -77,16 +77,16 @@ export function Clients() {
             </RevealItem>
           ))}
 
-          {/* Closes the grid rather than leaving a hole, and points at the rest
-              of the roster without putting a number on it. */}
+          {/* Full-width closing strip: ten client cells tile the columns exactly
+              at every breakpoint, and this row seals the grid underneath them. */}
           <RevealItem
             as="li"
             variants={riseUp}
-            className="group flex min-h-[11rem] flex-col justify-between gap-4 bg-paper p-6 transition-colors duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-paper-2"
+            className="group flex min-h-[5rem] flex-wrap items-center justify-between gap-x-8 gap-y-3 bg-paper px-6 py-5 transition-colors duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-paper-2 sm:col-span-2 lg:col-span-5"
           >
-            <span className="t-label text-warm">And more</span>
-            <span className="flex flex-1 items-center justify-center px-1 py-2">
-              <span className="type-thin text-center text-[clamp(0.95rem,1.5vw,1.35rem)] leading-tight text-ink/45">
+            <span className="flex items-baseline gap-4">
+              <span className="t-label text-warm">And more</span>
+              <span className="type-thin text-[clamp(0.9rem,1.2vw,1.1rem)] leading-tight text-ink/45">
                 17+ active retainers
               </span>
             </span>

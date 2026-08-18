@@ -15,7 +15,9 @@ import { Stats } from './components/Stats'
 // Testimonials is switched off until approved client quotes are supplied.
 // Restore by un-commenting this import and <Testimonials /> below.
 // import { Testimonials } from './components/Testimonials'
-import { Insights } from './components/Insights'
+// Insights is switched off until real articles are published.
+// Restore by un-commenting this import and <Insights /> below.
+// import { Insights } from './components/Insights'
 import { PersonalBrand } from './components/PersonalBrand'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
@@ -39,7 +41,7 @@ export default function App() {
         <Clients />
         <Stats />
         {/* <Testimonials /> */}
-        <Insights />
+        {/* <Insights /> */}
         <PersonalBrand />
         <Contact />
       </main>
