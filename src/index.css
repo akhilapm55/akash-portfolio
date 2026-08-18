@@ -1,0 +1,273 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   DESIGN SYSTEM — Akash A Ashok / Parakku
+   One accent colour. Swap --color-accent to rebrand the site.
+   One typeface — Poppins — carrying every idea through weight
+   contrast: ExtraLight for scale, Bold for emphasis.
+   ============================================================ */
+
+@theme {
+  /* Surfaces */
+  --color-paper: #f6f3ee; /* warm off-white */
+  --color-paper-2: #efeae2; /* recessed off-white */
+  --color-ink: #0b0b0c; /* deep black */
+  --color-charcoal: #17171a; /* charcoal */
+  --color-charcoal-2: #232327;
+
+  /* Type */
+  --color-warm: #8c857a; /* warm gray — secondary text on paper */
+  --color-warm-dark: #9a9288; /* warm gray — secondary text on ink */
+
+  /* The one accent — derived from the Parakku wordmark */
+  --color-accent: #12807e; /* deep Parakku teal */
+  --color-accent-soft: #2fa9a4; /* lifted teal, for type on dark */
+
+  /* Hairlines */
+  --color-rule: rgb(11 11 12 / 0.12);
+  --color-rule-dark: rgb(246 243 238 / 0.14);
+
+  --font-sans: 'Poppins', ui-rounded, 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Choreography */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p { margin: 0; text-wrap: pretty; }
+
+  img, svg, video { display: block; max-width: 100%; }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Only hide the native cursor once the custom cursor is actually mounted. */
+  body[data-cursor='on'],
+  body[data-cursor='on'] a,
+  body[data-cursor='on'] button,
+  body[data-cursor='on'] [role='button'] {
+    cursor: none;
+  }
+}
+
+@layer components {
+  /* ---- Layout rails ---------------------------------------- */
+  .shell {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 5.5rem);
+  }
+
+  /* ---- Type scale ------------------------------------------
+     Display sizes run ExtraLight so that a Bold word inside them
+     lands as a genuine change in voice, not a nudge. ---------- */
+  .t-display {
+    font-size: clamp(3.4rem, 10.5vw, 9.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+    font-weight: 200;
+  }
+
+  .t-h1 {
+    font-size: clamp(2.6rem, 6.6vw, 5.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-weight: 200;
+  }
+
+  .t-h2 {
+    font-size: clamp(1.9rem, 4.2vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 200;
+  }
+
+  .t-h3 {
+    font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
+
+  .t-lead {
+    font-size: clamp(1.05rem, 1.55vw, 1.4rem);
+    line-height: 1.6;
+    font-weight: 300;
+    letter-spacing: -0.015em;
+  }
+
+  .t-body {
+    font-size: clamp(0.95rem, 1.02vw, 1.05rem);
+    line-height: 1.72;
+    font-weight: 300;
+    letter-spacing: -0.008em;
+  }
+
+  .t-label {
+    font-size: clamp(0.625rem, 0.72vw, 0.7rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .t-mono {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  /* ---- The thin / thick pair --------------------------------
+     `.type-thin` sets display copy at its lightest; `.type-bold`
+     is the emphasis inside it. Used together they carry the
+     whole hierarchy without a second typeface. --------------- */
+  .type-thin {
+    font-weight: 200;
+    letter-spacing: -0.035em;
+  }
+
+  .type-bold {
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+
+  .type-mid {
+    font-weight: 300;
+    letter-spacing: -0.03em;
+  }
+
+  /* ---- Section rhythm -------------------------------------- */
+  .section {
+    padding-block: clamp(5rem, 12vh, 11rem);
+    position: relative;
+  }
+
+  .rule {
+    height: 1px;
+    background: var(--color-rule);
+    border: 0;
+  }
+
+  .rule-dark {
+    height: 1px;
+    background: var(--color-rule-dark);
+    border: 0;
+  }
+
+  /* ---- Grain ------------------------------------------------ */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    background-image: var(--grain-url);
+    background-size: 180px 180px;
+  }
+
+  .grain-light::after {
+    mix-blend-mode: screen;
+    opacity: 0.22;
+  }
+
+  /* ---- Logo tab --------------------------------------------
+     The soft "petal" plate that carries a small brand mark in
+     the top-left of a venture card. One large sweeping corner
+     against three tight ones reads as a cut-out, and stays
+     perfectly round at any size. ---------------------------- */
+  .logo-tab {
+    border-radius: 1.65rem 0.75rem 5rem 0.75rem;
+  }
+}
+
+@layer utilities {
+  .balance { text-wrap: balance; }
+
+  /* A line-mask wrapper: children translate up from behind this edge. */
+  .mask-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .gpu {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   Motion variants are neutralised in code via useReducedMotion();
+   this kills the CSS-driven layer too.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .parallax { transform: none !important; }
+}
+
+/* Fine film grain, generated inline so it costs zero requests. */
+:root {
+  --grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
