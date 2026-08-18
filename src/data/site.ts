@@ -352,7 +352,10 @@ export type CaseStudy = {
   /** Verified outcome metrics. Empty until the client supplies them. */
   results: { value: string; label: string }[]
   detail: { label: string; value: string }[]
+  /** Filename stem in src/assets/media/ — a portrait shown when the file exists */
   media: string
+  /** Filename stem in src/assets/logos/ — shown instead of a portrait */
+  logo?: string
   incomplete?: boolean
 }
 
@@ -457,6 +460,7 @@ export const caseStudies: CaseStudy[] = [
     results: [],
     detail: [],
     media: 'case-deshabhimani',
+    logo: 'deshabhimani',
     incomplete: true,
   },
 ]

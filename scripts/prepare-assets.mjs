@@ -24,6 +24,13 @@ const PHOTOS = [
   { from: 'akash2.png', to: 'founder-portrait', width: 1200, quality: 84 },
   { from: 'akash1.jpeg', to: 'founder-lifestyle', width: 1400, quality: 78 },
   { from: 'parakku.heic', to: 'parakku', width: 1500, quality: 80 },
+
+  /* Case-study portraits. `crop` is [left, top, width, height] as fractions of
+     the source — mc-saleem ships with a baked-in caption band that the site's
+     own typography replaces, so it is cut away here. */
+  { from: 'mc-saleem.jpeg', to: 'case-cg', width: 900, quality: 82, crop: [0.03, 0.01, 0.94, 0.78] },
+  { from: 'shanavas-padhoor.jpeg', to: 'case-election', width: 804, quality: 84 },
+  { from: 'suhas-krishna.jpeg', to: 'case-suhas', width: 1000, quality: 80 },
 ]
 
 /* --- logos ---------------------------------------------------------------- */
@@ -33,6 +40,7 @@ const LOGOS = [
   // The strapline is illegible once the mark is scaled into a card, so the
   // bottom of the artboard is cropped away before trimming.
   { from: 'freshly-drop.png', to: 'freshly-drop', cropBottomPct: 0.1 },
+  { from: 'deshabhimani.jpeg', to: 'deshabhimani' },
 ]
 
 /** Pixels at or above this on every channel are treated as the artboard. */
@@ -91,8 +99,20 @@ async function run() {
     }
     const out = `${MEDIA_OUT}/${p.to}.webp`
 
-    await sharp(from)
-      .rotate() // applies the EXIF orientation, then drops the tag
+    let img = sharp(from).rotate() // applies the EXIF orientation, then drops the tag
+
+    if (p.crop) {
+      const meta = await sharp(from).metadata()
+      const [l, t, w, h] = p.crop
+      img = img.extract({
+        left: Math.round(meta.width * l),
+        top: Math.round(meta.height * t),
+        width: Math.round(meta.width * w),
+        height: Math.round(meta.height * h),
+      })
+    }
+
+    await img
       .resize({ width: p.width, withoutEnlargement: true })
       .webp({ quality: p.quality, effort: 6 })
       .toFile(out)

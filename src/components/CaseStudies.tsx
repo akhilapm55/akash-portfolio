@@ -1,6 +1,8 @@
 import type { CaseStudy } from '../data/site'
 import { caseStudies } from '../data/site'
+import { getLogo, getMedia } from '../lib/assets'
 import { fadeIn, riseUp, slideLeft, slideRight } from '../lib/motion'
+import { Figure } from './ui/Figure'
 import { Reveal, RevealGroup, RevealItem } from './ui/Reveal'
 import { PendingSlot, SectionLabel, SplitLines } from './ui/Text'
 
@@ -35,8 +37,8 @@ export function CaseStudies() {
 
         <Reveal variants={fadeIn} className="max-w-xs">
           <p className="t-body text-ink/68">
-            Campaign work delivered as film, creator content and daily social output rather than
-            still photography.
+            Campaign work delivered as film, creator content and daily social output — the people
+            and brands behind each engagement.
           </p>
         </Reveal>
       </div>
@@ -48,6 +50,46 @@ export function CaseStudies() {
       </div>
     </section>
   )
+}
+
+/* -------------------------------------------------------------------------- */
+/* The visual seated in the masthead's right corner. A supplied portrait       */
+/* renders in a rounded frame; a brand mark sits on a soft plate instead.      */
+/* Studies with neither render nothing — the typography carries the block.     */
+/* -------------------------------------------------------------------------- */
+
+function StudyVisual({ study }: { study: CaseStudy }) {
+  const portrait = getMedia(study.media)
+  const logo = study.logo ? getLogo(study.logo) : null
+
+  if (portrait) {
+    return (
+      <Figure
+        media={study.media}
+        alt={study.client}
+        ratio="4 / 5"
+        hoverZoom={false}
+        slotNote={study.client}
+        className="w-36 shrink-0 rounded-[1.5rem] rounded-tr-[3.5rem] shadow-[0_24px_60px_-32px_rgba(11,11,12,0.5)] sm:w-44 lg:w-52"
+      />
+    )
+  }
+
+  if (logo) {
+    return (
+      <span className="flex size-32 shrink-0 items-center justify-center rounded-[1.5rem] rounded-tr-[3.5rem] border border-ink/10 bg-paper p-6 sm:size-36">
+        <img
+          src={logo}
+          alt={`${study.client} logo`}
+          loading="lazy"
+          decoding="async"
+          className="max-h-full w-auto object-contain"
+        />
+      </span>
+    )
+  }
+
+  return null
 }
 
 /* -------------------------------------------------------------------------- */
@@ -83,23 +125,29 @@ function CaseStudyBlock({
         </span>
 
         <div className="relative">
-          {/* ---- Masthead --------------------------------------------- */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="t-label t-mono text-accent">{index}</span>
-            <span aria-hidden className="h-px w-8 bg-accent" />
-            {study.industry ? (
-              <span className="t-label text-warm">{study.industry}</span>
-            ) : (
-              <PendingSlot label="Industry" />
-            )}
-          </div>
+          {/* ---- Masthead — text left, portrait or brand mark right ----- */}
+          <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <span className="t-label t-mono text-accent">{index}</span>
+                <span aria-hidden className="h-px w-8 bg-accent" />
+                {study.industry ? (
+                  <span className="t-label text-warm">{study.industry}</span>
+                ) : (
+                  <PendingSlot label="Industry" />
+                )}
+              </div>
 
-          <h3 className="type-thin mt-6 text-[clamp(2rem,5.4vw,4rem)] leading-[0.98]">
-            {study.client}
-          </h3>
-          <p className="type-bold mt-3 text-[clamp(1rem,1.8vw,1.35rem)] text-accent">
-            {study.title}
-          </p>
+              <h3 className="type-thin mt-6 text-[clamp(2rem,5.4vw,4rem)] leading-[0.98]">
+                {study.client}
+              </h3>
+              <p className="type-bold mt-3 text-[clamp(1rem,1.8vw,1.35rem)] text-accent">
+                {study.title}
+              </p>
+            </div>
+
+            <StudyVisual study={study} />
+          </div>
 
           {study.summary ? (
             <>

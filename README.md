@@ -86,9 +86,15 @@ large — the lifestyle portrait goes from 7.5 MB to 86 kB.
 | `pinackiyo.jpeg` | `logos/pinackiyo.webp` | Venture card |
 | `sparrow-studio.png` | `logos/sparrow-frames.webp` | Venture card |
 | `freshly-drop.png` | `logos/freshly-drop.webp` | Venture card² |
+| `mc-saleem.jpeg` | `media/case-cg.webp` | Case study — M.C. Saleem & CG³ |
+| `shanavas-padhoor.jpeg` | `media/case-election.webp` | Case study — Shanavas Padhoor |
+| `suhas-krishna.jpeg` | `media/case-suhas.webp` | Case study — Suhas Krishna |
+| `deshabhimani.jpeg` | `logos/deshabhimani.webp` | Case study — Deshabhimani |
 
 ¹ Despite the extension this file is a JPEG — sharp reads it fine.
 ² Its strapline is cropped off, being unreadable at brand-mark size.
+³ The source carries a baked-in "M C SALEEM / CHAIRMAN" caption band; the crop
+  removes it, since the site sets its own typography.
 
 ### Still open
 
@@ -148,12 +154,14 @@ dark close.
 
 ---
 
-## Selected Work has no photography
+## Selected Work
 
-The campaign work is film-, creator- and logo-led, so the case studies are set
-typographically rather than around stills: each is an editorial block carrying
-the client's name at scale over an oversized ghosted index number. Nothing there
-depends on an image asset, and none needs to be supplied.
+The case studies are typographic editorial blocks — the client's name at scale
+over an oversized ghosted index. When a portrait exists for a study (matched by
+the study's `media` stem, e.g. `media/case-election.webp`) it renders in a
+rounded frame in the masthead's corner; a study with a `logo` stem instead
+(Deshabhimani) shows the brand mark on a soft plate. Studies with neither are
+carried by the typography alone — no placeholder appears.
 
 ## Animation
 
